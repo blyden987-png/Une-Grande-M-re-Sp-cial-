@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>À Ma Grand-Mère</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Georgia, serif;
+    background: linear-gradient(to bottom, #1c1c1c, #3a2c2c);
+    color: #f5e6cc;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* FRONT PAGE */
+
+#front {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(0,0,0,0.6);
+    padding: 40px 25px;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(212,175,55,0.6);
+    width: 90%;
+    max-width: 420px;
+}
+
+h1 {
+    color: #d4af37;
+    font-size: 24px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    background: #d4af37;
+    color: black;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* ROSE ANIMATION */
+
+#roseContainer {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    animation: glow 2s ease-in-out forwards;
+}
+
+@keyframes glow {
+    0% {transform: scale(1); opacity: 0;}
+    50% {transform: scale(2); opacity: 1;}
+    100% {transform: scale(3); opacity: 0;}
+}
+
+/* SECOND PAGE */
+
+#secondPage {
+    display: none;
+    padding: 40px 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+.gallery img {
+    width: 90%;
+    max-width: 350px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(212,175,55,0.5);
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.9;
+    background: rgba(0,0,0,0.6);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.signature {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #d4af37;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+
+<div id="front">
+    <div class="card">
+        <h1>À Ma Reine, Ma Grand-Mère</h1>
+        <p>
+            Une femme de sagesse, de force et d’amour éternel.
+        </p>
+        <button onclick="ouvrirRose()">Découvrir Mon Message</button>
+    </div>
+</div>
+
+<!-- ROSE EFFECT -->
+
+<div id="roseContainer">
+    🌹
+</div>
+
+<!-- PAGE 2 -->
+
+<div id="secondPage">
+
+    <div class="gallery">
+        <img src="./grandma1.JPG">
+        <img src="./grandma2.JPG">
+        <img src="./grandma3.JPG">
+    </div>
+
+    <div class="message">
+        Joyeuse Saint-Valentin, Mamie 🌹🌷🌸  
+
+        Aujourd’hui, je veux prendre le temps de te dire combien tu es précieuse dans ma vie. 
+        Ton amour est une lumière douce qui m’accompagne depuis toujours. 
+        Ta sagesse m’a appris le respect, la patience et la force intérieure. 
+        Chaque souvenir avec toi est un trésor que je garde dans mon cœur. 
+        Merci pour tes conseils, tes prières et ton affection constante. 
+        Tu mérites toutes les fleurs et toute la paix du monde, car tu es une bénédiction rare et magnifique. 🌷🌹🌸
+    </div>
+
+    <div class="signature">
+        — Ton petit-fils qui t’aime ❤️
+    </div>
+
+</div>
+
+<script>
+
+function ouvrirRose() {
+    document.getElementById("front").style.display = "none";
+    document.getElementById("roseContainer").style.display = "flex";
+
+    setTimeout(function(){
+        document.getElementById("roseContainer").style.display = "none";
+        document.getElementById("secondPage").style.display = "block";
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>
